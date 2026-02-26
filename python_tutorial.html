@@ -1,0 +1,1195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Python Learning Center - Carnival of Code</title>
+    <style>
+      /* SPOKY CARNIVAL THEME */
+      body {
+        background-color: #0a0a0a;
+        color: #e0e0e0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 0;
+        line-height: 1.8;
+      }
+
+      /* HEADER */
+      .header {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        padding: 30px;
+        text-align: center;
+        border-bottom: 3px solid #00ff88;
+        box-shadow: 0 5px 30px rgba(0, 255, 136, 0.2);
+      }
+
+      .header h1 {
+        color: #00ff88;
+        font-size: 2.5em;
+        margin: 0;
+        text-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+      }
+
+      .header p {
+        color: #aaa;
+        font-size: 1.2em;
+        margin-top: 10px;
+      }
+
+      /* NAVIGATION TABS */
+      .nav-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        background: #111;
+        padding: 10px;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        border-bottom: 1px solid #333;
+      }
+
+      .nav-tab {
+        background: #1a1a1a;
+        color: #888;
+        border: none;
+        padding: 12px 25px;
+        margin: 5px;
+        cursor: pointer;
+        border-radius: 5px;
+        font-size: 14px;
+        transition: all 0.3s;
+      }
+
+      .nav-tab:hover {
+        background: #2a2a2a;
+        color: #00ff88;
+      }
+
+      .nav-tab.active {
+        background: #00ff88;
+        color: #0a0a0a;
+        font-weight: bold;
+      }
+
+      /* MAIN CONTENT */
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 30px;
+      }
+
+      .section {
+        display: none;
+        animation: fadeIn 0.5s;
+      }
+
+      .section.active {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      h2 {
+        color: #00ff88;
+        border-left: 4px solid #00ff88;
+        padding-left: 15px;
+        margin-top: 40px;
+      }
+
+      h3 {
+        color: #f59e0b;
+        margin-top: 30px;
+      }
+
+      p {
+        margin: 15px 0;
+        color: #ccc;
+      }
+
+      /* INFO BOXES */
+      .info-box {
+        background: #1a1a2e;
+        border: 1px solid #00ff88;
+        border-radius: 10px;
+        padding: 20px;
+        margin: 20px 0;
+      }
+
+      .info-box.tip {
+        border-color: #4ade80;
+        background: rgba(74, 222, 128, 0.1);
+      }
+
+      .info-box.warning {
+        border-color: #f59e0b;
+        background: rgba(245, 158, 11, 0.1);
+      }
+
+      .info-box.note {
+        border-color: #60a5fa;
+        background: rgba(96, 165, 250, 0.1);
+      }
+
+      .info-box-title {
+        font-weight: bold;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      /* CODE BLOCKS */
+      .code-block {
+        background: #0d0d0d;
+        border: 1px solid #333;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 20px 0;
+        overflow-x: auto;
+        font-family: "Courier New", monospace;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      .code-block .line-numbers {
+        color: #666;
+        user-select: none;
+        margin-right: 15px;
+        display: inline-block;
+        text-align: right;
+      }
+
+      .code-block code {
+        color: #e0e0e0;
+      }
+
+      /* SYNTAX HIGHLIGHTING */
+      .keyword {
+        color: #c678dd;
+      }
+      .string {
+        color: #98c379;
+      }
+      .number {
+        color: #d19a66;
+      }
+      .comment {
+        color: #5c6370;
+        font-style: italic;
+      }
+      .function {
+        color: #61afef;
+      }
+      .variable {
+        color: #e06c75;
+      }
+
+      /* COMPARISON TABLE */
+      .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+      }
+
+      .data-table th,
+      .data-table td {
+        border: 1px solid #333;
+        padding: 12px;
+        text-align: left;
+      }
+
+      .data-table th {
+        background: #1a1a2e;
+        color: #00ff88;
+      }
+
+      .data-table tr:nth-child(even) {
+        background: #111;
+      }
+
+      /* LISTS */
+      ul,
+      ol {
+        margin: 15px 0;
+        padding-left: 30px;
+      }
+
+      li {
+        margin: 8px 0;
+        color: #ccc;
+      }
+
+      /* PROGRESS BAR */
+      .progress-container {
+        background: #1a1a1a;
+        border-radius: 10px;
+        margin: 20px 0;
+        overflow: hidden;
+      }
+
+      .progress-bar {
+        height: 25px;
+        background: linear-gradient(90deg, #00ff88, #00cc6a);
+        width: 0%;
+        transition: width 0.5s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #0a0a0a;
+        font-weight: bold;
+        font-size: 12px;
+      }
+
+      /* BUTTONS */
+      .btn {
+        background: #00ff88;
+        color: #0a0a0a;
+        border: none;
+        padding: 12px 30px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        border-radius: 5px;
+        margin: 10px 5px;
+        transition: all 0.3s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .btn:hover {
+        background: #00cc6a;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(0, 255, 136, 0.4);
+      }
+
+      .btn-secondary {
+        background: #333;
+        color: #fff;
+      }
+
+      .btn-secondary:hover {
+        background: #444;
+      }
+
+      /* PRACTICE BOX */
+      .practice-box {
+        background: #1e1e1e;
+        border: 2px dashed #00ff88;
+        border-radius: 10px;
+        padding: 25px;
+        margin: 25px 0;
+      }
+
+      .practice-box h4 {
+        color: #00ff88;
+        margin-top: 0;
+      }
+
+      /* TERMINOLOGY */
+      .term {
+        background: #2a2a2a;
+        padding: 2px 8px;
+        border-radius: 4px;
+        color: #00ff88;
+        font-family: "Courier New", monospace;
+      }
+
+      /* FOOTER */
+      .footer {
+        background: #111;
+        padding: 30px;
+        text-align: center;
+        margin-top: 50px;
+        border-top: 1px solid #333;
+      }
+
+      .footer a {
+        color: #00ff88;
+        text-decoration: none;
+      }
+      .btn {
+        padding: 10px 20px;
+        background: linear-gradient(45deg, #ff9800, #ff5722);
+        border: none;
+        color: white;
+        font-size: 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 20px;
+        transition: 0.3s ease;
+      }
+
+      .btn:hover {
+        transform: scale(1.05);
+      }
+      /* RESPONSIVE */
+      @media (max-width: 768px) {
+        .container {
+          padding: 15px;
+        }
+        .header h1 {
+          font-size: 1.8em;
+        }
+        .nav-tab {
+          padding: 10px 15px;
+          font-size: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <h1>🐍 Python Learning Center</h1>
+      <p>Master Python from basics to advanced concepts</p>
+    </div>
+
+    <!-- NAVIGATION TABS -->
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="showSection('intro')">
+        📘 Introduction
+      </button>
+      <button class="nav-tab" onclick="showSection('basics')">🔤 Basics</button>
+      <button class="nav-tab" onclick="showSection('control')">
+        🔀 Control Flow
+      </button>
+      <button class="nav-tab" onclick="showSection('functions')">
+        ⚙️ Functions
+      </button>
+      <button class="nav-tab" onclick="showSection('data')">
+        📊 Data Structures
+      </button>
+      <button class="nav-tab" onclick="showSection('files')">
+        📁 Files & I/O
+      </button>
+      <button class="nav-tab" onclick="showSection('errors')">
+        ⚠️ Error Handling
+      </button>
+      <button class="nav-tab" onclick="showSection('oop')">🏗️ OOP</button>
+      <button class="nav-tab" onclick="showSection('libraries')">
+        📚 Libraries
+      </button>
+      <button class="nav-tab" onclick="showSection('advanced')">
+        🚀 Advanced
+      </button>
+    </div>
+
+    <div class="container">
+      <!-- SECTION 1: INTRODUCTION -->
+      <div class="section active" id="intro">
+        <h2>📘 Introduction to Python</h2>
+
+        <div class="info-box tip">
+          <div class="info-box-title">💡 What is Python?</div>
+          <p>
+            Python is a
+            <strong>high-level, interpreted programming language</strong>
+            created by Guido van Rossum in 1991. It's known for its simple,
+            readable syntax that mimics natural language.
+          </p>
+        </div>
+
+        <h3>Why Learn Python?</h3>
+        <ul>
+          <li>
+            <strong>Easy to Learn:</strong> Syntax is simple and intuitive,
+            perfect for beginners
+          </li>
+          <li>
+            <strong>Versatile:</strong> Used in web development, data science,
+            AI, automation, and more
+          </li>
+          <li>
+            <strong>Large Community:</strong> Millions of developers and
+            extensive libraries
+          </li>
+          <li>
+            <strong>High Demand:</strong> One of the most sought-after skills in
+            tech
+          </li>
+          <li>
+            <strong>Cross-Platform:</strong> Runs on Windows, Mac, Linux, and
+            more
+          </li>
+        </ul>
+
+        <h3>Your First Python Program</h3>
+        <p>Traditionally, the first program prints "Hello, World!":</p>
+
+        <div class="code-block">
+          <div class="line-numbers">1<br />2</div>
+          <code>
+            <span class="keyword">print</span>(<span class="string"
+              >"Hello, World!"</span
+            >)
+          </code>
+        </div>
+
+        <div class="practice-box">
+          <h4>🎯 Try It Yourself!</h4>
+          <p>Open a Python interpreter or IDE and type:</p>
+          <div class="code-block">
+            <code
+              ><span class="keyword">print</span>(<span class="string"
+                >"Welcome to Python!"</span
+              >)</code
+            >
+          </div>
+          <p>
+            What happens? The <span class="term">print()</span> function
+            displays text on the screen.
+          </p>
+        </div>
+
+        <h3>How Python Works</h3>
+        <div class="info-box note">
+          <div class="info-box-title">📝 How Code Executes</div>
+          <ol>
+            <li>You write Python code in a <strong>.py file</strong></li>
+            <li>
+              The Python <strong>interpreter</strong> reads your code line by
+              line
+            </li>
+            <li>
+              It converts your code to <strong>bytecode</strong> (intermediate
+              form)
+            </li>
+            <li>
+              The <strong>Python Virtual Machine (PVM)</strong> executes the
+              bytecode
+            </li>
+          </ol>
+        </div>
+
+        <h3>Setting Up Python</h3>
+        <ol>
+          <li>
+            <strong>Download Python:</strong> Visit
+            <a href="https://python.org" style="color: #00ff88">python.org</a>
+            and download the latest version
+          </li>
+          <li>
+            <strong>Install:</strong> Run the installer (check "Add Python to
+            PATH")
+          </li>
+          <li>
+            <strong>Verify:</strong> Open terminal/command prompt and type
+            <span class="term">python --version</span>
+          </li>
+          <li>
+            <strong>IDE:</strong> Use VS Code, PyCharm, or Jupyter Notebook for
+            coding
+          </li>
+        </ol>
+
+        <div class="info-box warning">
+          <div class="info-box-title">⚠️ Python 2 vs Python 3</div>
+          <p>
+            Always use <strong>Python 3</strong>. Python 2 is outdated and no
+            longer supported. When you see <span class="term">python3</span> in
+            commands, it explicitly calls Python 3.
+          </p>
+        </div>
+
+        <div class="practice-box">
+          <h4>📋 Chapter Checkpoint</h4>
+          <p>Before moving on, make sure you can:</p>
+          <ul>
+            <li>✅ Explain what Python is in your own words</li>
+            <li>✅ Write and run a simple print statement</li>
+            <li>✅ Understand how Python code executes</li>
+            <li>✅ Have Python installed on your computer</li>
+          </ul>
+          <button class="btn" onclick="showSection('basics')">
+            Continue to Basics ➡
+          </button>
+        </div>
+      </div>
+
+      <!-- SECTION 2: BASICS -->
+      <div class="section" id="basics">
+        <h2>🔤 Python Basics</h2>
+
+        <h3>Variables</h3>
+        <p>
+          A <strong>variable</strong> is a container for storing data values.
+          Think of it as a labeled box where you can put information.
+        </p>
+
+        <div class="code-block">
+          <div class="line-numbers">1<br />2<br />3<br />4</div>
+          <code>
+            <span class="comment"># Creating variables</span><br />
+            <span class="variable">name</span> =
+            <span class="string">"Alice"</span> &nbsp;&nbsp;<span
+              class="comment"
+              ># String (text)</span
+            ><br />
+            <span class="variable">age</span> =
+            <span class="number">25</span>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+              class="comment"
+              ># Integer (whole number)</span
+            ><br />
+            <span class="variable">height</span> =
+            <span class="number">5.6</span>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+              class="comment"
+              ># Float (decimal)</span
+            ><br />
+            <span class="variable">is_student</span> =
+            <span class="keyword">True</span> &nbsp;<span class="comment"
+              ># Boolean (True/False)</span
+            >
+          </code>
+        </div>
+
+        <div class="info-box tip">
+          <div class="info-box-title">💡 Variable Naming Rules</div>
+          <ul>
+            <li>Must start with a letter or underscore</li>
+            <li>Can only contain letters, numbers, and underscores</li>
+            <li>
+              Case-sensitive (<span class="term">name</span> ≠
+              <span class="term">Name</span>)
+            </li>
+            <li>
+              Cannot use Python keywords (like <span class="term">print</span>,
+              <span class="term">if</span>)
+            </li>
+          </ul>
+        </div>
+
+        <h3>Data Types</h3>
+        <p>Python has several built-in data types:</p>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Data Type</th>
+              <th>Category</th>
+              <th>Example</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="term">str</span></td>
+              <td>Text</td>
+              <td><code>"Hello"</code></td>
+              <td>String of characters</td>
+            </tr>
+            <tr>
+              <td><span class="term">int</span></td>
+              <td>Numeric</td>
+              <td><code>42</code></td>
+              <td>Whole numbers</td>
+            </tr>
+            <tr>
+              <td><span class="term">float</span></td>
+              <td>Numeric</td>
+              <td><code>3.14</code></td>
+              <td>Decimal numbers</td>
+            </tr>
+            <tr>
+              <td><span class="term">bool</span></td>
+              <td>Boolean</td>
+              <td><code>True</code>, <code>False</code></td>
+              <td>Logical values</td>
+            </tr>
+          </tbody>
+        </table>
+        <button class="btn" onclick="showSection('control')">
+          Continue to Control Flow ➡
+        </button>
+      </div>
+
+      <!-- SECTION 3: CONTROL FLOW -->
+      <div class="section" id="control">
+        <h2>🔀 Control Flow</h2>
+
+        <p>
+          Control Flow decides how your program runs. It helps your program take
+          decisions and repeat tasks.
+        </p>
+
+        <h3>1️⃣ If-Else Statement</h3>
+        <p>
+          If-Else is used when we want the program to choose between two
+          options.
+        </p>
+
+        <div class="code-block">
+          <code>
+            age = 18<br /><br />
+
+            if age >= 18:<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;print("You are an adult")<br />
+            else:<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;print("You are a minor")
+          </code>
+        </div>
+
+        <p>
+          👉 If the condition is true, the first block runs.<br />
+          👉 If false, the else block runs.
+        </p>
+
+        <h3>2️⃣ For Loop</h3>
+        <p>A For loop repeats code a specific number of times.</p>
+
+        <div class="code-block">
+          <code>
+            for i in range(5):<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;print(i)
+          </code>
+        </div>
+
+        <p>This prints numbers from 0 to 4.</p>
+
+        <h3>3️⃣ While Loop</h3>
+        <p>A While loop runs as long as the condition is true.</p>
+
+        <div class="code-block">
+          <code>
+            count = 0<br /><br />
+
+            while count < 5:<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;print(count)<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;count += 1
+          </code>
+        </div>
+
+        <p>This loop runs until count becomes 5.</p>
+        <button class="btn" onclick="showSection('functions')">
+          Continue to Functions ➡
+        </button>
+      </div>
+      <!-- SECTION 4: FUNCTIONS -->
+      <div class="section" id="functions">
+        <h2>⚙️ Functions</h2>
+
+        <p>
+          A function is a reusable block of code. It helps avoid repeating the
+          same code again and again.
+        </p>
+
+        <h3>1️⃣ Creating a Function</h3>
+
+        <div class="code-block">
+          <code>
+            def greet(name):<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;print("Hello", name)<br /><br />
+
+            greet("Mountain")
+          </code>
+        </div>
+
+        <p>
+          👉 "def" is used to create a function.<br />
+          👉 We call the function using its name.
+        </p>
+
+        <h3>2️⃣ Return Statement</h3>
+        <p>Return sends a value back from a function.</p>
+
+        <div class="code-block">
+          <code>
+            def add(a, b):<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;return a + b<br /><br />
+
+            result = add(5, 3)<br />
+            print(result)
+          </code>
+        </div>
+
+        <p>This function returns the sum of two numbers.</p>
+        <button class="btn" onclick="showSection('data')">
+          Continue to Data Structures ➡
+        </button>
+      </div>
+      <!-- SECTION 5: DATA STRUCTURES -->
+      <div class="section" id="data">
+        <h2>📊 Data Structures</h2>
+
+        <p>Data structures store multiple values in one variable.</p>
+
+        <h3>1️⃣ List</h3>
+        <p>Lists store multiple items in order.</p>
+
+        <div class="code-block">
+          <code>
+            places = ["Mountain", "River", "Forest"]<br />
+            print(places[0])
+          </code>
+        </div>
+
+        <p>Lists use square brackets [].</p>
+
+        <h3>2️⃣ Dictionary</h3>
+        <p>Dictionary stores data in key-value pairs.</p>
+
+        <div class="code-block">
+          <code>
+            location = {"name": "Mountain", "height": 8848}<br />
+            print(location["name"])
+          </code>
+        </div>
+
+        <h3>3️⃣ Tuple</h3>
+        <p>Tuple is like a list but cannot be changed.</p>
+
+        <div class="code-block">
+          <code>
+            coordinates = (10, 20)<br />
+            print(coordinates)
+          </code>
+        </div>
+        <button class="btn" onclick="showSection('files')">
+          Continue to Files & I/O ➡
+        </button>
+      </div>
+      <!-- SECTION 6: FILES & I/O -->
+      <div class="section" id="files">
+        <h2>📁 Files & Input/Output</h2>
+
+        <p>
+          Files allow us to store data permanently. For example, saving scores
+          in a game.
+        </p>
+
+        <h3>🔹 Writing to a File</h3>
+
+        <div class="code-block">
+          <code>
+            file = open("data.txt", "w")<br />
+            file.write("Hello Explorer")<br />
+            file.close()
+          </code>
+        </div>
+
+        <p>"w" means write mode. It creates or overwrites a file.</p>
+
+        <h3>🔹 Reading from a File</h3>
+
+        <div class="code-block">
+          <code>
+            file = open("data.txt", "r")<br />
+            content = file.read()<br />
+            print(content)<br />
+            file.close()
+          </code>
+        </div>
+
+        <p>"r" means read mode.</p>
+
+        <h3>💡 Real Life Example</h3>
+        <p>Games store player scores in files so progress is not lost.</p>
+        <button class="btn" onclick="showSection('errors')">
+          Continue to Error Handling ➡
+        </button>
+      </div>
+      <!-- SECTION 7: ERROR HANDLING -->
+      <div class="section" id="errors">
+        <h2>⚠️ Error Handling</h2>
+
+        <p>
+          Errors are unexpected problems that occur during program execution. If
+          not handled properly, they can crash your application.
+        </p>
+
+        <hr />
+
+        <h3>🔹 Types of Errors</h3>
+
+        <p>
+          1️⃣ Syntax Error → Wrong code structure<br />
+          2️⃣ Runtime Error → Error while running program<br />
+          3️⃣ Logical Error → Code runs but gives wrong output
+        </p>
+
+        <hr />
+
+        <h3>🔹 Using Try-Except</h3>
+
+        <p>
+          The try block contains risky code. The except block handles errors
+          safely.
+        </p>
+
+        <div class="code-block">
+          <code>
+            try:<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;num = int(input("Enter number: "))<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;result = 10 / num<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;print("Result:", result)<br /><br />
+
+            except ZeroDivisionError:<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;print("Error: Cannot divide by zero")<br /><br />
+
+            except ValueError:<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;print("Error: Please enter a valid number")
+          </code>
+        </div>
+
+        <hr />
+
+        <h3>🔹 Using Finally</h3>
+
+        <p>The finally block always runs, whether an error occurs or not.</p>
+
+        <div class="code-block">
+          <code>
+            try:<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;file = open("data.txt", "r")<br />
+            except FileNotFoundError:<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;print("File not found")<br />
+            finally:<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;print("Execution finished")
+          </code>
+        </div>
+
+        <p>👉 finally is useful for closing files or cleaning resources.</p>
+
+        <hr />
+
+        <h3>🎮 Real World Example</h3>
+
+        <p>
+          In games or apps:
+          <br />
+          ✔ If a player enters wrong input → show message<br />
+          ✔ If server connection fails → retry<br />
+          ✔ If file missing → show safe fallback
+        </p>
+
+        <hr />
+
+        <h3>🧠 Why Error Handling is Important?</h3>
+
+        <p>
+          ✔ Prevents crashes<br />
+          ✔ Improves user experience<br />
+          ✔ Makes applications stable<br />
+          ✔ Required in professional software development
+        </p>
+
+        <h3>🎯 Mini Practice</h3>
+        <p>Try handling an error when dividing two user inputs.</p>
+        <button class="btn" onclick="showSection('oop')">
+          Continue to OOP ➡
+        </button>
+      </div>
+      <!-- SECTION 8: OOP -->
+      <div class="section" id="oop">
+        <h2>🏗️ Object Oriented Programming (OOP)</h2>
+
+        <p>
+          Object Oriented Programming helps us model real-world things in code.
+          In OOP, we use <strong>classes</strong> and <strong>objects</strong>.
+        </p>
+
+        <h3>🔹 What is a Class?</h3>
+        <p>
+          A class is like a blueprint. For example, "Car" can be a blueprint.
+        </p>
+
+        <h3>🔹 What is an Object?</h3>
+        <p>
+          An object is created from a class. If "Car" is a blueprint, then
+          "MyCar" is an object.
+        </p>
+
+        <div class="code-block">
+          <code>
+            class Explorer:<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;def __init__(self, name):<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.name = name<br /><br />
+
+            &nbsp;&nbsp;&nbsp;&nbsp;def greet(self):<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print("Hello",
+            self.name)<br /><br />
+
+            e1 = Explorer("Mountain")<br />
+            e1.greet()
+          </code>
+        </div>
+
+        <p>
+          👉 __init__ runs automatically when object is created.<br />
+          👉 self represents the current object.<br />
+          👉 We created object <strong>e1</strong> from class Explorer.
+        </p>
+
+        <h3>🧠 Mini Practice</h3>
+        <p>
+          Try creating a class called <strong>Animal</strong> with a method
+          called speak().
+        </p>
+        <button class="btn" onclick="showSection('libraries')">
+          Continue to Libraries ➡
+        </button>
+      </div>
+      <!-- SECTION 9: LIBRARIES -->
+      <div class="section" id="libraries">
+        <h2>📚 Python Libraries</h2>
+
+        <p>
+          Libraries are collections of pre-written code that help developers
+          perform common tasks without writing everything from scratch.
+        </p>
+
+        <p>
+          Instead of building complex logic yourself, you can simply import a
+          library and use its functions.
+        </p>
+
+        <hr />
+
+        <h3>🔹 1️⃣ Math Module</h3>
+
+        <p>The math module provides advanced mathematical functions.</p>
+
+        <div class="code-block">
+          <code>
+            import math<br /><br />
+
+            print(math.sqrt(16))<br />
+            print(math.pow(2, 3))<br />
+            print(math.pi)
+          </code>
+        </div>
+
+        <p>
+          👉 math.sqrt(16) → Square root<br />
+          👉 math.pow(2,3) → 2 raised to power 3<br />
+          👉 math.pi → Value of π
+        </p>
+
+        <p>💡 Used in: scientific calculations, game physics, data analysis</p>
+
+        <hr />
+
+        <h3>🔹 2️⃣ Random Module</h3>
+
+        <p>
+          The random module generates random values. It is widely used in games
+          and simulations.
+        </p>
+
+        <div class="code-block">
+          <code>
+            import random<br /><br />
+
+            print(random.randint(1, 10))<br />
+            print(random.choice(["Mountain", "River", "Forest"]))<br />
+            print(random.random())
+          </code>
+        </div>
+
+        <p>
+          👉 randint(1,10) → Random integer between 1 and 10<br />
+          👉 choice() → Random item from list<br />
+          👉 random() → Random decimal between 0 and 1
+        </p>
+
+        <h3>🎮 Real Game Example</h3>
+
+        <div class="code-block">
+          <code>
+            import random<br /><br />
+
+            dice = random.randint(1, 6)<br />
+            print("Dice rolled:", dice)
+          </code>
+        </div>
+
+        <p>
+          Games use random numbers for:
+          <br />
+          ✔ Dice rolls<br />
+          ✔ Enemy spawning<br />
+          ✔ Loot drops<br />
+          ✔ Level generation
+        </p>
+
+        <hr />
+
+        <h3>🧠 Why Libraries Matter?</h3>
+
+        <p>
+          ✔ Save development time<br />
+          ✔ Reduce bugs<br />
+          ✔ Improve performance<br />
+          ✔ Provide professional-level features
+        </p>
+        <button class="btn" onclick="showSection('advanced')">
+          Continue to Advanced ➡
+        </button>
+      </div>
+      <!-- SECTION 10: ADVANCED -->
+      <div class="section" id="advanced">
+        <h2>🚀 Advanced Concepts</h2>
+
+        <p>
+          Advanced concepts help you write cleaner, shorter and more powerful
+          code. These are commonly used by professional developers.
+        </p>
+
+        <hr />
+
+        <h3>🔹 1️⃣ List Comprehension</h3>
+
+        <p>
+          List Comprehension is a shorter and smarter way to create lists.
+          Instead of writing multiple lines using loops, we can write everything
+          in one line.
+        </p>
+
+        <h4>✅ Normal Way (Using Loop)</h4>
+
+        <div class="code-block">
+          <code>
+            squares = []<br />
+            for x in range(5):<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;squares.append(x*x)<br /><br />
+            print(squares)
+          </code>
+        </div>
+
+        <p>This creates a list of square numbers from 0 to 4.</p>
+
+        <h4>🚀 Smart Way (List Comprehension)</h4>
+
+        <div class="code-block">
+          <code>
+            squares = [x*x for x in range(5)]<br />
+            print(squares)
+          </code>
+        </div>
+
+        <p>
+          👉 x*x → what we want to store<br />
+          👉 for x in range(5) → loop part<br />
+          <br />
+          Output: [0, 1, 4, 9, 16]
+        </p>
+
+        <p>
+          🔥 Why use it?
+          <br />
+          ✔ Less code<br />
+          ✔ Cleaner syntax<br />
+          ✔ More professional
+        </p>
+
+        <hr />
+
+        <h3>🔹 2️⃣ Lambda Function</h3>
+
+        <p>
+          A Lambda function is a small anonymous function. It is used when we
+          need a simple function for a short time.
+        </p>
+
+        <h4>✅ Normal Function</h4>
+
+        <div class="code-block">
+          <code>
+            def add(a, b):<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;return a + b<br /><br />
+
+            print(add(3, 4))
+          </code>
+        </div>
+
+        <h4>🚀 Lambda Version</h4>
+
+        <div class="code-block">
+          <code>
+            add = lambda a, b: a + b<br />
+            print(add(3, 4))
+          </code>
+        </div>
+
+        <p>
+          👉 lambda → keyword<br />
+          👉 a, b → parameters<br />
+          👉 a + b → returned value
+        </p>
+
+        <p>
+          Lambda functions are commonly used in:
+          <br />
+          ✔ Sorting<br />
+          ✔ Filtering data<br />
+          ✔ Quick calculations
+        </p>
+
+        <hr />
+
+        <h3>🧠 Why Advanced Concepts Matter?</h3>
+
+        <p>
+          Advanced concepts:
+          <br />
+          ✔ Make your code shorter<br />
+          ✔ Improve performance<br />
+          ✔ Show professional coding skills<br />
+          ✔ Help in interviews and real projects
+        </p>
+
+        <h3>🎯 Mini Practice</h3>
+        <p>
+          Try creating a list of even numbers from 0 to 20 using List
+          Comprehension.
+        </p>
+      </div>
+    </div>
+    <script>
+      function showSection(sectionId) {
+        // Hide all sections
+        document.querySelectorAll(".section").forEach(function (section) {
+          section.classList.remove("active");
+        });
+
+        // Remove active class from nav tabs
+        document.querySelectorAll(".nav-tab").forEach(function (tab) {
+          tab.classList.remove("active");
+        });
+
+        // Show selected section
+        const activeSection = document.getElementById(sectionId);
+        if (activeSection) {
+          activeSection.classList.add("active");
+        }
+
+        // Highlight nav tab (if exists)
+        document.querySelectorAll(".nav-tab").forEach(function (tab) {
+          if (tab.dataset.target === sectionId) {
+            tab.classList.add("active");
+          }
+        });
+
+        // Scroll to top when section changes
+        window.scrollTo(0, 0);
+      }
+
+      // Default open
+      document.addEventListener("DOMContentLoaded", function () {
+        showSection("intro");
+      });
+    </script>
+  </body>
+</html>

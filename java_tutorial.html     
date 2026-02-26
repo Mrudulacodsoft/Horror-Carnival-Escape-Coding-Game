@@ -1,0 +1,1047 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Java Learning Center - Carnival of Code</title>
+    <style>
+      /* SPOKY CARNIVAL THEME */
+      body {
+        background-color: #0a0a0a;
+        color: #e0e0e0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 0;
+        line-height: 1.8;
+      }
+
+      /* HEADER */
+      .header {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        padding: 30px;
+        text-align: center;
+        border-bottom: 3px solid #f97316;
+        box-shadow: 0 5px 30px rgba(249, 115, 22, 0.2);
+      }
+
+      .header h1 {
+        color: #f97316;
+        font-size: 2.5em;
+        margin: 0;
+        text-shadow: 0 0 20px rgba(249, 115, 22, 0.5);
+      }
+
+      .header p {
+        color: #aaa;
+        font-size: 1.2em;
+        margin-top: 10px;
+      }
+
+      /* NAVIGATION TABS */
+      .nav-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        background: #111;
+        padding: 10px;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        border-bottom: 1px solid #333;
+      }
+
+      .nav-tab {
+        background: #1a1a1a;
+        color: #888;
+        border: none;
+        padding: 12px 25px;
+        margin: 5px;
+        cursor: pointer;
+        border-radius: 5px;
+        font-size: 14px;
+        transition: all 0.3s;
+      }
+
+      .nav-tab:hover {
+        background: #2a2a2a;
+        color: #f97316;
+      }
+
+      .nav-tab.active {
+        background: #f97316;
+        color: #0a0a0a;
+        font-weight: bold;
+      }
+
+      /* MAIN CONTENT */
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 30px;
+      }
+
+      .section {
+        display: none;
+        animation: fadeIn 0.5s;
+      }
+
+      .section.active {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      h2 {
+        color: #f97316;
+        border-left: 4px solid #f97316;
+        padding-left: 15px;
+        margin-top: 40px;
+      }
+
+      h3 {
+        color: #fbbf24;
+        margin-top: 30px;
+      }
+
+      h4 {
+        color: #22d3ee;
+        margin-top: 20px;
+      }
+
+      p {
+        margin: 15px 0;
+        color: #ccc;
+      }
+
+      /* INFO BOXES */
+      .info-box {
+        background: #1a1a2e;
+        border: 1px solid #f97316;
+        border-radius: 10px;
+        padding: 20px;
+        margin: 20px 0;
+      }
+
+      .info-box.tip {
+        border-color: #4ade80;
+        background: rgba(74, 222, 128, 0.1);
+      }
+
+      .info-box.warning {
+        border-color: #f59e0b;
+        background: rgba(245, 158, 11, 0.1);
+      }
+
+      .info-box.note {
+        border-color: #60a5fa;
+        background: rgba(96, 165, 250, 0.1);
+      }
+
+      .info-box-title {
+        font-weight: bold;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      /* CODE BLOCKS */
+      .code-block {
+        background: #0d0d0d;
+        border: 1px solid #333;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 20px 0;
+        overflow-x: auto;
+        font-family: "Courier New", monospace;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      .code-block .line-numbers {
+        color: #666;
+        user-select: none;
+        margin-right: 15px;
+        display: inline-block;
+        text-align: right;
+      }
+
+      .code-block code {
+        color: #e0e0e0;
+      }
+
+      /* SYNTAX HIGHLIGHTING */
+      .keyword {
+        color: #c678dd;
+      }
+      .string {
+        color: #98c379;
+      }
+      .number {
+        color: #d19a66;
+      }
+      .comment {
+        color: #5c6370;
+        font-style: italic;
+      }
+      .function {
+        color: #61afef;
+      }
+      .variable {
+        color: #e06c75;
+      }
+      .type {
+        color: #e5c07b;
+      }
+
+      /* COMPARISON TABLE */
+      .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+      }
+
+      .data-table th,
+      .data-table td {
+        border: 1px solid #333;
+        padding: 12px;
+        text-align: left;
+      }
+
+      .data-table th {
+        background: #1a1a2e;
+        color: #f97316;
+      }
+
+      .data-table tr:nth-child(even) {
+        background: #111;
+      }
+
+      /* LISTS */
+      ul,
+      ol {
+        margin: 15px 0;
+        padding-left: 30px;
+      }
+
+      li {
+        margin: 8px 0;
+        color: #ccc;
+      }
+
+      /* PROGRESS BAR */
+      .progress-container {
+        background: #1a1a1a;
+        border-radius: 10px;
+        margin: 20px 0;
+        overflow: hidden;
+      }
+
+      .progress-bar {
+        height: 25px;
+        background: linear-gradient(90deg, #f97316, #ea580c);
+        width: 0%;
+        transition: width 0.5s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #0a0a0a;
+        font-weight: bold;
+        font-size: 12px;
+      }
+
+      /* BUTTONS */
+      .btn {
+        background: #f97316;
+        color: #0a0a0a;
+        border: none;
+        padding: 12px 30px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        border-radius: 5px;
+        margin: 10px 5px;
+        transition: all 0.3s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .btn:hover {
+        background: #ea580c;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(249, 115, 22, 0.4);
+      }
+
+      .btn-secondary {
+        background: #333;
+        color: #fff;
+      }
+
+      .btn-secondary:hover {
+        background: #444;
+      }
+
+      /* PRACTICE BOX */
+      .practice-box {
+        background: #1e1e1e;
+        border: 2px dashed #f97316;
+        border-radius: 10px;
+        padding: 25px;
+        margin: 25px 0;
+      }
+
+      .practice-box h4 {
+        color: #f97316;
+        margin-top: 0;
+      }
+
+      /* TERMINOLOGY */
+      .term {
+        background: #2a2a2a;
+        padding: 2px 8px;
+        border-radius: 4px;
+        color: #f97316;
+        font-family: "Courier New", monospace;
+      }
+
+      /* FOOTER */
+      .footer {
+        background: #111;
+        padding: 30px;
+        text-align: center;
+        margin-top: 50px;
+        border-top: 1px solid #333;
+      }
+
+      .footer a {
+        color: #f97316;
+        text-decoration: none;
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 768px) {
+        .container {
+          padding: 15px;
+        }
+        .header h1 {
+          font-size: 1.8em;
+        }
+        .nav-tab {
+          padding: 10px 15px;
+          font-size: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <h1>☕ Java Learning Center</h1>
+      <p>Master Java from basics to advanced concepts</p>
+    </div>
+
+    <!-- NAVIGATION TABS -->
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="showSection('intro')">
+        📘 Introduction
+      </button>
+      <button class="nav-tab" onclick="showSection('basics')">🔤 Basics</button>
+      <button class="nav-tab" onclick="showSection('variables')">
+        📦 Variables
+      </button>
+      <button class="nav-tab" onclick="showSection('operators')">
+        🔢 Operators
+      </button>
+      <button class="nav-tab" onclick="showSection('control')">
+        🔀 Control Flow
+      </button>
+      <button class="nav-tab" onclick="showSection('loops')">🔄 Loops</button>
+      <button class="nav-tab" onclick="showSection('arrays')">📋 Arrays</button>
+      <button class="nav-tab" onclick="showSection('methods')">
+        ⚙️ Methods
+      </button>
+      <button class="nav-tab" onclick="showSection('oops')">🏗️ OOP</button>
+      <button class="nav-tab" onclick="showSection('inheritance')">
+        🧬 Inheritance
+      </button>
+      <button class="nav-tab" onclick="showSection('exception')">
+        ⚠️ Exceptions
+      </button>
+      <button class="nav-tab" onclick="showSection('collections')">
+        📚 Collections
+      </button>
+      <button class="nav-tab" onclick="showSection('advanced')">
+        🚀 Advanced
+      </button>
+    </div>
+
+    <div class="container">
+      <!-- SECTION 1: INTRODUCTION -->
+      <div class="section active" id="intro">
+        <h2>📘 Introduction to Java</h2>
+
+        <div class="info-box tip">
+          <div class="info-box-title">💡 What is Java?</div>
+          <p>
+            Java is a
+            <strong>high-level, object-oriented programming language</strong>
+            created by James Gosling in 1995. It's known as "Write Once, Run
+            Anywhere" because Java programs can run on any device that has Java
+            installed.
+          </p>
+        </div>
+
+        <h3>Why Learn Java?</h3>
+        <ul>
+          <li>
+            <strong>Platform Independent:</strong> Run on Windows, Mac, Linux
+            without changes
+          </li>
+          <li>
+            <strong>Object-Oriented:</strong> Helps organize code into reusable
+            components
+          </li>
+          <li>
+            <strong>Large Community:</strong> Millions of developers and
+            extensive libraries
+          </li>
+          <li>
+            <strong>High Demand:</strong> One of the most sought-after skills in
+            tech industry
+          </li>
+          <li>
+            <strong>Enterprise Ready:</strong> Used by big companies like
+            Google, Amazon, Netflix
+          </li>
+          <li>
+            <strong>Android Development:</strong> Primary language for Android
+            apps
+          </li>
+        </ul>
+
+        <h3>Your First Java Program</h3>
+        <p>Every Java program needs a main method to run:</p>
+
+        <div class="code-block">
+          <div class="line-numbers">1<br />2<br />3<br />4<br />5</div>
+          <code>
+            <span class="keyword">public class</span>
+            <span class="type">HelloWorld</span> {<br />
+            &nbsp;&nbsp;<span class="keyword">public static void</span>
+            <span class="function">main</span>(<span class="type">String</span
+            >[] args) {<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="type">System</span>.out.<span
+              class="function"
+              >println</span
+            >(<span class="string">"Hello, World!"</span>);<br />
+            &nbsp;&nbsp;}<br />
+            }
+          </code>
+        </div>
+
+        <div class="practice-box">
+          <h4>🎯 Try It Yourself!</h4>
+          <p>
+            Save this code as <span class="term">HelloWorld.java</span> and run:
+          </p>
+          <div class="code-block">
+            <code>
+              javac HelloWorld.java<br />
+              java HelloWorld
+            </code>
+          </div>
+          <p>What happens? You should see "Hello, World!" printed on screen!</p>
+        </div>
+
+        <h3>How Java Works</h3>
+        <div class="info-box note">
+          <div class="info-box-title">📝 How Java Code Executes</div>
+          <ol>
+            <li>You write Java code in a <strong>.java file</strong></li>
+            <li>
+              The <strong>Java Compiler (javac)</strong> converts it to bytecode
+              (.class)
+            </li>
+            <li>
+              The <strong>Java Virtual Machine (JVM)</strong> reads the bytecode
+            </li>
+            <li>
+              JVM translates bytecode to machine code for your specific OS
+            </li>
+          </ol>
+        </div>
+
+        <h3>Setting Up Java</h3>
+        <ol>
+          <li>
+            <strong>Download JDK:</strong> Visit
+            <a href="https://oracle.com/java" style="color: #f97316"
+              >oracle.com/java</a
+            >
+            or use OpenJDK
+          </li>
+          <li><strong>Install:</strong> Run the installer</li>
+          <li>
+            <strong>Verify:</strong> Open terminal and type
+            <span class="term">java -version</span>
+          </li>
+          <li>
+            <strong>IDE:</strong> Use VS Code, IntelliJ IDEA, or Eclipse for
+            coding
+          </li>
+        </ol>
+
+        <div class="info-box warning">
+          <div class="info-box-title">⚠️ JDK vs JRE</div>
+          <p>
+            <strong>JDK</strong> (Java Development Kit) - For developers,
+            includes compiler.<br />
+            <strong>JRE</strong> (Java Runtime Environment) - For running Java
+            apps only.<br />
+            Always install <strong>JDK</strong> for learning Java.
+          </p>
+        </div>
+
+        <div class="practice-box">
+          <h4>📋 Chapter Checkpoint</h4>
+          <p>Before moving on, make sure you can:</p>
+          <ul>
+            <li>✅ Explain what Java is in your own words</li>
+            <li>✅ Write and run a simple Hello World program</li>
+            <li>
+              ✅ Understand how Java code executes (compile → bytecode → JVM)
+            </li>
+            <li>✅ Have Java JDK installed on your computer</li>
+          </ul>
+          <button class="btn" onclick="showSection('basics')">
+            Continue to Basics ➡
+          </button>
+        </div>
+      </div>
+      <!-- SECTION 2: BASICS -->
+      <div class="section" id="basics">
+        <h2>🔤 Java Basics</h2>
+
+        <h3>1️⃣ Structure of Java Program</h3>
+
+        <div class="code-block">
+          <code>
+            public class Main { <br />
+            &nbsp;&nbsp;public static void main(String[] args) { <br />
+            &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Java is awesome!");
+            <br />
+            &nbsp;&nbsp;} <br />
+            }
+          </code>
+        </div>
+
+        <p>
+          👉 <strong>class</strong> → Blueprint of program <br />
+          👉 <strong>main()</strong> → Entry point of program <br />
+          👉 <strong>System.out.println()</strong> → Prints output
+        </p>
+
+        <h3>2️⃣ Comments in Java</h3>
+
+        <div class="code-block">
+          <code>
+            // Single line comment <br />
+
+            /* <br />
+            Multi-line comment <br />
+            */
+          </code>
+        </div>
+
+        <h3>3️⃣ Data Types</h3>
+
+        <div class="code-block">
+          <code>
+            int age = 20; <br />
+            double price = 99.99; <br />
+            char grade = 'A'; <br />
+            String name = "Madhu"; <br />
+            boolean isJavaFun = true;
+          </code>
+        </div>
+
+        <button class="btn" onclick="showSection('variables')">
+          Continue to Variables ➡
+        </button>
+      </div>
+      <!-- SECTION: VARIABLES -->
+      <div class="section" id="variables">
+        <h2>📦 Java Variables</h2>
+
+        <div class="info-box tip">
+          <div class="info-box-title">💡 What is a Variable?</div>
+          <p>
+            A variable is a container that stores data values. In Java, every
+            variable must have a data type.
+          </p>
+        </div>
+
+        <h3>📌 Syntax</h3>
+
+        <div class="code-block">
+          <code> dataType variableName = value; </code>
+        </div>
+
+        <h3>📌 Example</h3>
+
+        <div class="code-block">
+          <code>
+            int age = 20; <br />
+            double price = 99.99; <br />
+            char grade = 'A'; <br />
+            String name = "Madhu"; <br />
+            boolean isJavaFun = true;
+          </code>
+        </div>
+
+        <h3>📌 Explanation</h3>
+        <ul>
+          <li><strong>int</strong> → stores whole numbers</li>
+          <li><strong>double</strong> → stores decimal numbers</li>
+          <li><strong>char</strong> → stores single character</li>
+          <li><strong>String</strong> → stores text</li>
+          <li><strong>boolean</strong> → stores true/false</li>
+        </ul>
+
+        <div class="practice-box">
+          <h4>🎯 Try It Yourself</h4>
+          <p>Create a variable called <b>city</b> and store your city name.</p>
+        </div>
+
+        <button class="btn" onclick="showSection('operators')">
+          Continue to Operators ➡
+        </button>
+      </div>
+      <!-- SECTION: OPERATORS -->
+      <div class="section" id="operators">
+        <h2>➕ Java Operators</h2>
+
+        <div class="info-box tip">
+          <div class="info-box-title">💡 What are Operators?</div>
+          <p>
+            Operators are symbols used to perform operations on variables and
+            values.
+          </p>
+        </div>
+
+        <h3>📌 Arithmetic Operators</h3>
+
+        <div class="code-block">
+          <code>
+            int a = 10; int b = 5; System.out.println(a + b); // Addition
+            System.out.println(a - b); // Subtraction System.out.println(a * b);
+            // Multiplication System.out.println(a / b); // Division
+            System.out.println(a % b); // Modulus
+          </code>
+        </div>
+
+        <h3>📌 Comparison Operators</h3>
+
+        <div class="code-block">
+          <code>
+            System.out.println(a > b); System.out.println(a < b);
+            System.out.println(a == b); System.out.println(a != b);
+          </code>
+        </div>
+
+        <h3>📌 Logical Operators</h3>
+
+        <div class="code-block">
+          <code>
+            boolean x = true; boolean y = false; System.out.println(x && y);
+            System.out.println(x || y); System.out.println(!x);
+          </code>
+        </div>
+
+        <div class="practice-box">
+          <h4>🎯 Practice</h4>
+          <p>Create two numbers and perform all arithmetic operations.</p>
+        </div>
+        <button class="btn" onclick="showSection('control')">
+          Continue to Control Flow ➡
+        </button>
+      </div>
+      <!-- SECTION 3: CONTROL FLOW -->
+      <div class="section" id="control">
+        <h2>🔀 Control Flow in Java</h2>
+
+        <h3>1️⃣ If-Else</h3>
+
+        <div class="code-block">
+          <code>
+            int age = 18; <br />
+
+            if(age >= 18) { <br />
+            &nbsp;&nbsp;System.out.println("Adult"); <br />
+            } else { <br />
+            &nbsp;&nbsp;System.out.println("Minor"); <br />
+            }
+          </code>
+        </div>
+
+        <h3>2️⃣ For Loop</h3>
+
+        <div class="code-block">
+          <code>
+            for(int i = 0; i < 5; i++) { <br />
+            &nbsp;&nbsp;System.out.println(i); <br />
+            }
+          </code>
+        </div>
+
+        <button class="btn" onclick="showSection('loops')">
+          Continue to loops ➡
+        </button>
+      </div>
+      <!-- SECTION: LOOPS -->
+      <div class="section" id="loops">
+        <h2>🔁 Java Loops</h2>
+
+        <div class="info-box tip">
+          <div class="info-box-title">💡 What is a Loop?</div>
+          <p>A loop is used to repeat a block of code multiple times.</p>
+        </div>
+
+        <h3>📌 For Loop</h3>
+
+        <div class="code-block">
+          <code> for(int i = 1; i <= 5; i++) { System.out.println(i); } </code>
+        </div>
+
+        <h3>📌 While Loop</h3>
+
+        <div class="code-block">
+          <code>
+            int i = 1; while(i <= 5) { System.out.println(i); i++; }
+          </code>
+        </div>
+
+        <button class="btn" onclick="showSection('arrays')">
+          Continue to Arrays ➡
+        </button>
+      </div>
+      <!-- SECTION: ARRAYS -->
+      <div class="section" id="arrays">
+        <h2>📚 Java Arrays</h2>
+
+        <div class="info-box tip">
+          <div class="info-box-title">💡 What is an Array?</div>
+          <p>An array stores multiple values in a single variable.</p>
+        </div>
+
+        <h3>📌 Example</h3>
+
+        <div class="code-block">
+          <code>
+            int[] numbers = {10, 20, 30, 40}; System.out.println(numbers[0]); //
+            Access first element
+          </code>
+        </div>
+
+        <h3>📌 Loop Through Array</h3>
+
+        <div class="code-block">
+          <code>
+            for(int i = 0; i < numbers.length; i++) {
+            System.out.println(numbers[i]); }
+          </code>
+        </div>
+
+        <button class="btn" onclick="showSection('methods')">
+          Continue to Methods ➡
+        </button>
+      </div>
+      <!-- SECTION: METHODS -->
+      <div class="section" id="methods">
+        <h2>⚙️ Java Methods</h2>
+
+        <div class="info-box tip">
+          <div class="info-box-title">💡 What is a Method?</div>
+          <p>A method is a block of code that performs a specific task.</p>
+        </div>
+
+        <h3>📌 Example</h3>
+
+        <div class="code-block">
+          <code>
+            public class Main { static void greet() { System.out.println("Hello
+            Madhu!"); } public static void main(String[] args) { greet(); } }
+          </code>
+        </div>
+
+        <h3>📌 Method with Parameters</h3>
+
+        <div class="code-block">
+          <code>
+            static void add(int a, int b) { System.out.println(a + b); }
+          </code>
+        </div>
+
+        <button class="btn" onclick="showSection('oops')">
+          Continue to OOP ➡
+        </button>
+      </div>
+      <!-- SECTION: OOP -->
+      <div class="section" id="oops">
+        <h2>🏗️ Object Oriented Programming (OOP)</h2>
+
+        <div class="info-box tip">
+          <div class="info-box-title">💡 What is OOP?</div>
+          <p>OOP is a programming concept based on objects and classes.</p>
+        </div>
+
+        <h3>📌 Class & Object</h3>
+
+        <div class="code-block">
+          <code>
+            class Car { String color = "Red"; void drive() {
+            System.out.println("Car is driving"); } } public class Main { public
+            static void main(String[] args) { Car c1 = new Car(); c1.drive(); }
+            }
+          </code>
+        </div>
+
+        <h3>📌 4 Pillars of OOP</h3>
+        <ul>
+          <li>Encapsulation</li>
+          <li>Abstraction</li>
+          <li>Inheritance</li>
+          <li>Polymorphism</li>
+        </ul>
+        <button class="btn" onclick="showSection('inheritance')">
+          Continue to Inheritance➡
+        </button>
+      </div>
+      <!-- SECTION: INHERITANCE -->
+      <div class="section" id="inheritance">
+        <h2>🧬 Inheritance in Java</h2>
+
+        <div class="info-box tip">
+          <div class="info-box-title">💡 What is Inheritance?</div>
+          <p>
+            Inheritance allows one class to acquire properties and methods of
+            another class. It promotes code reusability and establishes
+            parent-child relationship.
+          </p>
+        </div>
+
+        <h3>📌 Why Use Inheritance?</h3>
+        <ul>
+          <li>Code Reusability</li>
+          <li>Method Overriding</li>
+          <li>Logical Hierarchy</li>
+        </ul>
+
+        <h3>📌 Example</h3>
+
+        <div class="code-block">
+          <code>
+            class Animal { void eat() { System.out.println("This animal eats
+            food"); } } class Dog extends Animal { void bark() {
+            System.out.println("Dog is barking"); } } public class Main { public
+            static void main(String[] args) { Dog d = new Dog(); d.eat();
+            d.bark(); } }
+          </code>
+        </div>
+
+        <h3>📌 Types of Inheritance</h3>
+        <ul>
+          <li>Single</li>
+          <li>Multilevel</li>
+          <li>Hierarchical</li>
+        </ul>
+
+        <button class="btn" onclick="showSection('exception')">
+          Continue to Exception Handling ➡
+        </button>
+      </div>
+      <!-- SECTION: EXCEPTION -->
+      <div class="section" id="exception">
+        <h2>⚠️ Exception Handling in Java</h2>
+
+        <div class="info-box tip">
+          <div class="info-box-title">💡 What is Exception?</div>
+          <p>
+            An exception is an unwanted event that disrupts normal flow of
+            program.
+          </p>
+        </div>
+
+        <h3>📌 Try-Catch Example</h3>
+
+        <div class="code-block">
+          <code>
+            public class Main { public static void main(String[] args) { try {
+            int a = 10 / 0; } catch (ArithmeticException e) {
+            System.out.println("Cannot divide by zero"); } finally {
+            System.out.println("Program finished"); } } }
+          </code>
+        </div>
+
+        <h3>📌 Types of Exceptions</h3>
+        <ul>
+          <li>Checked (Compile-time)</li>
+          <li>Unchecked (Runtime)</li>
+        </ul>
+
+        <button class="btn" onclick="showSection('collections')">
+          Continue to Collections ➡
+        </button>
+      </div>
+      <!-- SECTION: COLLECTIONS -->
+      <div class="section" id="collections">
+        <h2>📦 Java Collection Framework</h2>
+
+        <div class="info-box tip">
+          <div class="info-box-title">💡 What is Collection Framework?</div>
+          <p>
+            A framework that provides architecture to store and manipulate group
+            of objects.
+          </p>
+        </div>
+
+        <h3>📌 Main Interfaces</h3>
+        <ul>
+          <li>List</li>
+          <li>Set</li>
+          <li>Queue</li>
+          <li>Map</li>
+        </ul>
+
+        <h3>📌 ArrayList Example</h3>
+
+        <div class="code-block">
+          <pre><code>
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+
+    ArrayList&lt;String&gt; names = new ArrayList&lt;&gt;();
+
+    names.add("Madhu");
+    names.add("Java");
+
+    System.out.println(names);
+  }
+}
+    </code></pre>
+        </div>
+
+        <h3>📌 HashMap Example</h3>
+
+        <div class="code-block">
+          <pre><code>
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+
+    HashMap&lt;Integer, String&gt; map = new HashMap&lt;&gt;();
+
+    map.put(1, "One");
+    map.put(2, "Two");
+
+    System.out.println(map);
+  }
+}
+    </code></pre>
+        </div>
+
+        <button class="btn" onclick="showSection('advanced')">
+          Continue to Advanced Java ➡
+        </button>
+      </div>
+      <!-- SECTION: ADVANCED -->
+      <div class="section" id="advanced">
+        <h2>🚀 Advanced Java Concepts</h2>
+
+        <h3>📌 Multithreading</h3>
+
+        <div class="code-block">
+          <code>
+            class MyThread extends Thread { public void run() {
+            System.out.println("Thread is running"); } } public class Main {
+            public static void main(String[] args) { MyThread t = new
+            MyThread(); t.start(); } }
+          </code>
+        </div>
+
+        <h3>📌 File Handling</h3>
+
+        <div class="code-block">
+          <code>
+            import java.io.File; import java.io.IOException; public class Main {
+            public static void main(String[] args) throws IOException { File
+            file = new File("test.txt"); file.createNewFile(); } }
+          </code>
+        </div>
+
+        <h3>📌 JDBC (Database Connectivity)</h3>
+        <p>
+          Java Database Connectivity is used to connect Java with database like
+          MySQL.
+        </p>
+
+        <h3>📌 Lambda Expressions (Java 8)</h3>
+
+        <div class="code-block">
+          <code> (x, y) -> x + y; </code>
+        </div>
+
+        <h3>🎯 Congratulations!</h3>
+        <p>You have completed Core Java to Advanced Java 🎉</p>
+      </div>
+    </div>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        function showSection(sectionId) {
+          // Hide all sections
+          document.querySelectorAll(".section").forEach((section) => {
+            section.style.display = "none";
+          });
+
+          // Remove active from all tabs
+          document.querySelectorAll(".nav-tab").forEach((tab) => {
+            tab.classList.remove("active");
+          });
+
+          // Show selected section
+          const activeSection = document.getElementById(sectionId);
+          if (activeSection) {
+            activeSection.style.display = "block";
+          }
+
+          // Highlight correct tab
+          document.querySelectorAll(".nav-tab").forEach((tab) => {
+            if (tab.getAttribute("onclick")?.includes(sectionId)) {
+              tab.classList.add("active");
+            }
+          });
+
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // Make function global
+        window.showSection = showSection;
+
+        // Default load first section
+        showSection("intro");
+      });
+    </script>
+  </body>
+</html>
